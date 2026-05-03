@@ -1,0 +1,10 @@
+- [x] O projeto usa Java 21 + Spring Boot e todo o código é escrito em inglês (nomes, mensagens e documentação).
+- [x] Existe Docker Compose funcional para Kafka (KRaft) e PostgreSQL, documentado no README.
+- [x] Os contratos de mensagens (commands/events) usam records e carregam metadados de rastreio (eventId, correlationId, causationId, occurredAt, schemaVersion).
+- [x] O Write Path publica comandos no Kafka com key = accountId e propagação de correlationId.
+- [x] O Command Processor aplica regras de negócio e publica eventos; consumidores possuem retry/backoff e DLT.
+- [x] O processamento é idempotente (dedup) no processor e no projector.
+- [x] O Read Path atualiza projeções em PostgreSQL e a API expõe endpoints para saldo e extrato.
+- [x] Existe Postman collection com requests e variáveis para executar o fluxo completo.
+- [x] README.md explica arquitetura, execução local, tópicos/consumer groups, ordering, idempotência, retries, DLT e onde Java 21 aparece (records/async/virtual threads).
+- [x] Existem testes mínimos (unitários e/ou integração) cobrindo regra de saque e fluxo de projeção.
